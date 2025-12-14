@@ -1,0 +1,112 @@
+body, html {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  overflow: hidden;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(233, 233, 233, 0.9);
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  z-index: 1;
+}
+
+.letter {
+  font-size: 100px;
+  font-weight: bold;
+  margin: 20px 0;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s ease;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.options button {
+  width: 100px;
+  height: 100px;
+  font-size: 32px;
+  border-radius: 20px;
+  margin: 10px;
+  border: none;
+  cursor: pointer;
+  background: #dac5ae;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, background 0.3s;
+}
+
+.options button:hover {
+  transform: scale(1.1);
+  background: #ffdfba;
+}
+
+.timer, .score {
+  font-size: 22px;
+  margin-top: 12px;
+  color: #333;
+}
+
+.message {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #444;
+  min-height: 30px;
+  text-align: center;
+}
+
+.back-btn {
+  margin-top: 24px;
+  background: #7ec8e3;
+  color: white;
+  font-size: 20px;
+  padding: 10px 24px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Пузырьки */
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: rise 15s infinite ease-in-out;
+  z-index: 0;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
